@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phrasal Verbs Set 3 · Part 02 · + Song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F0;
+  --w:#fff;
+  --ink:#18181B;
+  --dim:#71717A;
+  --rule:#E4E4E7;
+  --c4:#15803D; --c4l:#F0FDF4;
+  --c5:#6D28D9; --c5l:#F5F3FF;
+  --c6:#9D174D; --c6l:#FFF1F2;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;}
+h1,h2,h3{font-family:'Outfit',sans-serif;line-height:1.05;}
+p{margin-bottom:.75em;}p:last-child{margin-bottom:0;}
+code{font-family:'JetBrains Mono',monospace;font-size:.85em;background:var(--bg);padding:2px 7px;border-radius:4px;}
+
+.nav{
+  position:sticky;top:0;z-index:80;
+  background:rgba(246,245,240,.97);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 24px;gap:16px;flex-wrap:wrap;
+}
+.nav-brand{font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:800;}
+.nav-links{display:flex;gap:6px;}
+.nav-links a{
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;text-transform:uppercase;
+  letter-spacing:.05em;padding:5px 11px;border-radius:20px;text-decoration:none;
+  color:var(--dim);border:1px solid var(--rule);white-space:nowrap;
+}
+.nav-links a:hover{color:var(--ink);border-color:var(--ink);}
+.nav-links a.back{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+.hero{padding:48px 24px 36px;max-width:860px;margin:0 auto;}
+.hero-eye{font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:12px;}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:10px;}
+.hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--ink);color:transparent;}
+.hero-desc{color:var(--dim);max-width:500px;margin-bottom:20px;}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:4px 12px;border-radius:20px;border:1.5px solid;white-space:nowrap;}
+
+/* group shared */
+.group{max-width:860px;margin:0 auto;padding:0 24px 48px;}
+.group-rule{height:3px;max-width:860px;margin:0 auto;}
+.g4 .group-rule{background:var(--c4);}
+.g5 .group-rule{background:var(--c5);}
+.g6 .group-rule{background:var(--c6);}
+
+.group-title{display:flex;align-items:baseline;gap:14px;padding:32px 0 22px;}
+.group-title .gn{font-family:'Outfit',sans-serif;font-weight:900;font-size:4rem;line-height:1;opacity:.1;}
+.group-title .gt h2{font-size:1.7rem;margin-bottom:2px;}
+.group-title .gt .gv{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--dim);letter-spacing:.02em;}
+
+.phase-label{
+  display:flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.07em;
+  padding:9px 18px;border-radius:8px 8px 0 0;width:fit-content;
+  margin-bottom:-1px;position:relative;z-index:1;
+}
+.pl-learn{background:var(--w);border:1px solid var(--rule);border-bottom:1px solid var(--w);color:var(--dim);}
+.g4 .pl-prac{background:var(--c4);color:#fff;}
+.g5 .pl-prac{background:var(--c5);color:#fff;}
+.g6 .pl-prac{background:var(--c6);color:#fff;}
+
+.phase-box{background:var(--w);border:1px solid var(--rule);border-radius:0 12px 12px 12px;padding:24px;margin-bottom:12px;}
+
+/* cards */
+.cards-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px;}
+@media(max-width:700px){.cards-row{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:440px){.cards-row{grid-template-columns:repeat(2,1fr);}}
+.fc{perspective:700px;height:148px;cursor:pointer;}
+.fc-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.4,.2,.2,1);}
+.fc.on .fc-inner{transform:rotateY(180deg);}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:14px 12px;display:flex;flex-direction:column;}
+.fc-f{background:var(--w);border:1.5px solid var(--rule);align-items:center;justify-content:center;text-align:center;gap:6px;}
+.fc-f .fi{font-size:1.4rem;}
+.fc-f .fv{font-family:'Outfit',sans-serif;font-weight:700;font-size:.88rem;}
+.fc-f .fh{font-family:'JetBrains Mono',monospace;font-size:.5rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);}
+.fc-b{transform:rotateY(180deg);justify-content:space-between;}
+.g4 .fc-b{background:var(--c4l);border:1.5px solid var(--c4);}
+.g5 .fc-b{background:var(--c5l);border:1.5px solid var(--c5);}
+.g6 .fc-b{background:var(--c6l);border:1.5px solid var(--c6);}
+.g4 .fc-f:hover{border-color:var(--c4);}
+.g5 .fc-f:hover{border-color:var(--c5);}
+.g6 .fc-f:hover{border-color:var(--c6);}
+.bv{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:600;text-transform:uppercase;}
+.g4 .bv{color:var(--c4);}
+.g5 .bv{color:var(--c5);}
+.g6 .bv{color:var(--c6);}
+.bd{font-size:.76rem;flex:1;padding:.3em 0;}
+.be{font-size:.7rem;font-style:italic;color:var(--dim);border-top:1px dashed rgba(0,0,0,.1);padding-top:.35em;}
+
+.ref-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;}
+@media(max-width:600px){.ref-strip{grid-template-columns:1fr;}}
+.ref-cell{padding:8px 10px;border-right:1px solid var(--rule);font-size:.78rem;}
+.ref-cell:last-child{border-right:none;}
+.ref-v{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;display:block;margin-bottom:2px;}
+.ref-d{color:var(--dim);font-size:.72rem;}
+.g4 .ref-v{color:var(--c4);}
+.g5 .ref-v{color:var(--c5);}
+.g6 .ref-v{color:var(--c6);}
+
+/* grammar spot */
+.gram{border-radius:8px;padding:14px 16px;margin-bottom:20px;font-size:.88rem;}
+.g4 .gram{background:var(--c4l);border-left:3px solid var(--c4);}
+.g5 .gram{background:var(--c5l);border-left:3px solid var(--c5);}
+.g6 .gram{background:var(--c6l);border-left:3px solid var(--c6);}
+.gl{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;display:block;margin-bottom:6px;}
+.g4 .gl{color:var(--c4);}
+.g5 .gl{color:var(--c5);}
+.g6 .gl{color:var(--c6);}
+.gram .gr{font-weight:600;margin-bottom:6px;}
+.gram .ge{color:var(--dim);font-style:italic;display:block;margin-top:4px;}
+.gram .ge strong{color:var(--ink);font-style:normal;}
+
+/* tasks */
+.task{background:var(--bg);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
+.task .tk{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.task .tq{font-size:.9rem;margin-bottom:10px;}
+.scenario{background:var(--w);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-size:.84rem;margin-bottom:10px;font-style:italic;color:var(--dim);}
+.scenario strong{color:var(--ink);font-style:normal;}
+
+.opts{display:flex;flex-wrap:wrap;gap:7px;}
+.opt{font-family:'JetBrains Mono',monospace;font-size:.74rem;background:var(--w);border:1.5px solid var(--rule);border-radius:6px;padding:5px 12px;cursor:pointer;transition:all .12s;}
+.opt:hover{border-color:var(--ink);}
+.opt.c{background:#F0FDF4;border-color:#16A34A;color:#15803D;}
+.opt.w{background:#FEF2F2;border-color:#C53030;color:#C53030;text-decoration:line-through;}
+.opt.done{pointer-events:none;}
+
+.chat{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px;}
+.bubble{max-width:85%;padding:8px 12px;border-radius:12px;font-size:.83rem;line-height:1.5;}
+.them{background:#F1F5F9;border-radius:12px 12px 12px 2px;align-self:flex-start;}
+.me{background:#DCF8C6;border-radius:12px 12px 2px 12px;align-self:flex-end;}
+.blank{display:inline-block;border-bottom:2px solid #94A3B8;min-width:90px;height:1.1em;vertical-align:bottom;}
+
+details summary{cursor:pointer;list-style:none;font-family:'JetBrains Mono',monospace;font-size:.63rem;text-transform:uppercase;letter-spacing:.05em;color:#1D4ED8;display:inline-flex;align-items:center;gap:5px;margin-top:6px;}
+details summary::-webkit-details-marker{display:none;}
+.arr{display:inline-block;transition:transform .18s;}
+details[open] .arr{transform:rotate(90deg);}
+.answer{margin-top:8px;border-radius:7px;padding:10px 13px;font-size:.84rem;}
+.g4 .answer{background:var(--c4l);}
+.g5 .answer{background:var(--c5l);}
+.g6 .answer{background:var(--c6l);}
+.song-block .answer{background:#F5F3FF;}
+.answer strong{display:block;margin-bottom:2px;}
+.answer .why{font-size:.76rem;color:var(--dim);font-style:italic;}
+
+.speak{border-radius:10px;padding:16px 18px;display:flex;gap:12px;margin-top:4px;}
+.g4 .speak{background:var(--c4l);}
+.g5 .speak{background:var(--c5l);}
+.g6 .speak{background:var(--c6l);}
+.speak .si{font-size:1.3rem;flex:0 0 auto;}
+.sl{font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;display:block;margin-bottom:6px;}
+.g4 .sl{color:var(--c4);}
+.g5 .sl{color:var(--c5);}
+.g6 .sl{color:var(--c6);}
+.speak .qs{display:flex;flex-direction:column;gap:5px;}
+.speak .qs li{font-size:.86rem;display:flex;gap:6px;}
+.speak .qs li::before{content:"→";color:var(--dim);flex:0 0 auto;}
+.speak .gh{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--dim);margin-top:8px;}
+
+/* ── SONG SECTION ── */
+.song-section{
+  max-width:860px;margin:0 auto 48px;padding:0 24px;
+}
+.song-rule{height:3px;background:linear-gradient(90deg,#7C3AED,#DB2777,#EA580C);max-width:860px;margin:0 auto;}
+.song-header{
+  display:flex;align-items:baseline;gap:14px;padding:32px 0 22px;
+}
+.song-header .sn{font-family:'Outfit',sans-serif;font-weight:900;font-size:2.2rem;line-height:1;opacity:.15;}
+.song-header .st h2{font-size:1.7rem;margin-bottom:4px;}
+.song-header .st .sv{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim);}
+
+.song-block{background:var(--w);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-bottom:14px;}
+.song-block .sb-label{
+  padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:.66rem;
+  text-transform:uppercase;letter-spacing:.07em;font-weight:600;
+  background:#1C1C24;color:#fff;
+  display:flex;align-items:center;gap:10px;
+}
+.song-block .sb-body{padding:24px;}
+
+/* video wrapper */
+.vid-wrap{
+  position:relative;width:100%;padding-top:56.25%;
+  border-radius:8px;overflow:hidden;background:#000;margin-bottom:20px;
+}
+.vid-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+
+/* gap fill */
+.gf-intro{font-size:.88rem;color:var(--dim);margin-bottom:16px;}
+.gf-intro strong{color:var(--ink);}
+.lyric-block{
+  border-left:3px solid #7C3AED;background:#F5F3FF;
+  border-radius:0 8px 8px 0;padding:14px 16px;
+  font-family:'Inter',sans-serif;font-style:italic;
+  font-size:.9rem;line-height:1.9;margin-bottom:14px;
+}
+.lyric-block .gap{
+  display:inline-block;border-bottom:2px solid #7C3AED;
+  min-width:110px;height:1.2em;vertical-align:bottom;
+  margin:0 3px;
+}
+.lyric-block .gn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#7C3AED;color:#fff;border-radius:50%;
+  width:17px;height:17px;font-size:.55rem;font-style:normal;
+  font-family:'JetBrains Mono',monospace;font-weight:600;
+  margin-right:3px;flex:0 0 17px;vertical-align:middle;
+}
+
+/* phrasal verb finder */
+.finder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+@media(max-width:540px){.finder-grid{grid-template-columns:1fr;}}
+.finder-card{
+  border:1.5px solid var(--rule);border-radius:8px;
+  padding:12px 14px;background:var(--bg);font-size:.84rem;
+}
+.finder-card .fc-verb{
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.78rem;
+  color:#7C3AED;display:block;margin-bottom:4px;
+}
+.finder-card .fc-def{color:var(--dim);font-size:.76rem;}
+.finder-card .fc-ex{
+  border-top:1px dashed var(--rule);margin-top:6px;padding-top:6px;
+  font-style:italic;color:var(--ink);font-size:.78rem;
+}
+
+/* discussion */
+.disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px;}
+@media(max-width:560px){.disc-grid{grid-template-columns:1fr;}}
+.disc-q{
+  background:var(--bg);border-radius:8px;padding:12px 14px;font-size:.86rem;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.disc-q .dq-n{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;
+  color:#7C3AED;font-weight:600;flex:0 0 auto;margin-top:1px;
+}
+
+/* word bank */
+.word-bank{
+  display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;
+  background:var(--bg);border-radius:8px;padding:12px 14px;
+}
+.word-bank .wb-l{
+  width:100%;font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin-bottom:4px;
+}
+.wb{
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;
+  background:var(--w);border:1.5px solid var(--rule);
+  border-radius:6px;padding:4px 11px;
+}
+
+footer{max-width:860px;margin:0 auto;padding:32px 24px;border-top:1px solid var(--rule);font-size:.78rem;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+footer a{color:var(--dim);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">PV Set 3 · B1</div>
+  <div class="nav-links">
+    <a href="pv3-part01.html" class="back">← Part 01</a>
+    <a href="#g4">Routines</a>
+    <a href="#g5">Objects</a>
+    <a href="#g6">Life</a>
+    <a href="#song">🎵 Song</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-eye">B1 · Phrasal Verbs · Set 3 · Part 02 of 02</p>
+  <h1>Keep going. <em>Almost there.</em></h1>
+  <p class="hero-desc">15 more phrasal verbs — then we use them with a real song.</p>
+  <div class="hero-chips">
+    <span class="chip" style="border-color:var(--c4);color:var(--c4);">☀️ Daily Routines</span>
+    <span class="chip" style="border-color:var(--c5);color:var(--c5);">📦 Handling Objects</span>
+    <span class="chip" style="border-color:var(--c6);color:var(--c6);">❤️ Life & Relationships</span>
+    <span class="chip" style="border-color:#7C3AED;color:#7C3AED;">🎵 Song Activity</span>
+  </div>
+</div>
+
+<!-- ═══ GROUP 4 ═══ -->
+<div class="g4">
+  <div class="group-rule"></div>
+  <div class="group" id="g4">
+    <div class="group-title">
+      <div class="gn">4</div>
+      <div class="gt">
+        <h2>☀️ Daily Routines</h2>
+        <div class="gv">wake up · wash up · tidy up · work out · sit down</div>
+      </div>
+    </div>
+
+    <div class="phase-label pl-learn">📖 Learn — tap each card</div>
+    <div class="phase-box">
+      <div class="cards-row">
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">⏰</div><div class="fv">wake up</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">wake up</span><div class="bd">stop sleeping, become conscious</div><div class="be">"I woke up at 7 but stayed in bed."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">🧼</div><div class="fv">wash up</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">wash up</span><div class="bd">wash face/hands OR wash dishes</div><div class="be">"Wash up before dinner, please."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">🧹</div><div class="fv">tidy up</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">tidy up</span><div class="bd">clean and put things in order</div><div class="be">"Tidy up your room before guests arrive."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">🏋️</div><div class="fv">work out</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">work out</span><div class="bd">do physical exercise</div><div class="be">"She works out every morning."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">🪑</div><div class="fv">sit down</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">sit down</span><div class="bd">take a seat (= sit)</div><div class="be">"Please sit down — class is starting."</div></div>
+        </div></div>
+      </div>
+      <div class="ref-strip">
+        <div class="ref-cell"><span class="ref-v">wake up</span><span class="ref-d">stop sleeping</span></div>
+        <div class="ref-cell"><span class="ref-v">wash up</span><span class="ref-d">wash / do dishes</span></div>
+        <div class="ref-cell"><span class="ref-v">tidy up</span><span class="ref-d">clean & organise</span></div>
+        <div class="ref-cell"><span class="ref-v">work out</span><span class="ref-d">exercise</span></div>
+        <div class="ref-cell"><span class="ref-v">sit down</span><span class="ref-d">take a seat</span></div>
+      </div>
+    </div>
+
+    <div class="phase-label pl-prac">✏️ Practise</div>
+    <div class="phase-box">
+      <div class="gram">
+        <span class="gl">⚡ Grammar — Present Simple vs. Present Perfect</span>
+        <div class="gr">Present Simple = regular habits · Present Perfect = experience or recent result</div>
+        <span class="ge">"I <strong>wake up</strong> at 7 every day." (habit — always true)</span>
+        <span class="ge">"<strong>Have you ever woken up</strong> at 4 a.m. for a flight?" (experience question)</span>
+        <span class="ge">"I <strong>haven't tidied up</strong> yet — I'll do it later." (result — not done yet)</span>
+      </div>
+
+      <div class="task">
+        <div class="tk">💬 Real task — voice message</div>
+        <div class="scenario">
+          Your friend sent you an audio message: <strong>"Hey! I'm exhausted. I worked out this morning, washed up, tidied up the whole flat AND made lunch. Now I just want to sit down and do nothing. What about you?"</strong>
+        </div>
+        <p class="tq" style="font-size:.86rem;">Reply using at least 3 phrasal verbs from this group. Write your answer.</p>
+        <details><summary><span class="arr">▸</span> suggested answer</summary>
+          <div class="answer">
+            <strong>"Ha! I woke up late so I haven't tidied up yet. I didn't work out either — I'm terrible. I did wash up though! Can we just sit down and watch a series tonight?"</strong>
+            <div class="why">Present simple (habit) · Present perfect + yet · past simple (woke)</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="task">
+        <div class="tk">📋 Real task — choose the tense</div>
+        <p class="tq">"______ you ever ______ (work out) at 5 a.m.? I tried it last week — it was brutal!"</p>
+        <div class="opts">
+          <span class="opt" onclick="ck(this,'w')">Did / worked out</span>
+          <span class="opt" onclick="ck(this,'c')">Have / worked out</span>
+          <span class="opt" onclick="ck(this,'w')">Do / work out</span>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk">🏠 Real task — describe your morning</div>
+        <p class="tq">"My sister never ______ (tidy up). Her room is always a total mess." — What's the correct form?</p>
+        <div class="opts">
+          <span class="opt" onclick="ck(this,'w')">have tidied up</span>
+          <span class="opt" onclick="ck(this,'c')">tidies up</span>
+          <span class="opt" onclick="ck(this,'w')">tidy up</span>
+        </div>
+      </div>
+
+      <div class="speak">
+        <div class="si">🎤</div>
+        <div class="sc">
+          <span class="sl">Speaking</span>
+          <ul class="qs">
+            <li>Describe your morning routine. What time do you wake up? What do you do first?</li>
+            <li>Have you ever tried working out in the morning? Did it change anything?</li>
+            <li>Are you a tidy or messy person? Do you tidy up every day?</li>
+          </ul>
+          <div class="gh">Grammar target → present simple · have you ever · usually / always / never</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GROUP 5 ═══ -->
+<div class="g5">
+  <div class="group-rule"></div>
+  <div class="group" id="g5">
+    <div class="group-title">
+      <div class="gn">5</div>
+      <div class="gt">
+        <h2>📦 Handling Objects</h2>
+        <div class="gv">throw away · try on · wrap up · write down · wear out</div>
+      </div>
+    </div>
+
+    <div class="phase-label pl-learn">📖 Learn — tap each card</div>
+    <div class="phase-box">
+      <div class="cards-row">
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">🗑️</div><div class="fv">throw away</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">throw away</span><div class="bd">get rid of sth (put in bin)</div><div class="be">"Don't throw those letters away!"</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">👗</div><div class="fv">try on</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">try on</span><div class="bd">put clothes on to see if they fit</div><div class="be">"Can I try this dress on?"</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">🎁</div><div class="fv">wrap up</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">wrap up</span><div class="bd">cover sth in paper or cloth</div><div class="be">"I need to wrap up these presents."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">✍️</div><div class="fv">write down</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">write down</span><div class="bd">record sth in writing</div><div class="be">"Write down every new word you learn."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">👟</div><div class="fv">wear out</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">wear out</span><div class="bd">become damaged through use</div><div class="be">"My trainers wore out after 6 months."</div></div>
+        </div></div>
+      </div>
+      <div class="ref-strip">
+        <div class="ref-cell"><span class="ref-v">throw away</span><span class="ref-d">discard</span></div>
+        <div class="ref-cell"><span class="ref-v">try on</span><span class="ref-d">test clothes</span></div>
+        <div class="ref-cell"><span class="ref-v">wrap up</span><span class="ref-d">cover in paper</span></div>
+        <div class="ref-cell"><span class="ref-v">write down</span><span class="ref-d">record in writing</span></div>
+        <div class="ref-cell"><span class="ref-v">wear out</span><span class="ref-d">damaged by use</span></div>
+      </div>
+    </div>
+
+    <div class="phase-label pl-prac">✏️ Practise</div>
+    <div class="phase-box">
+      <div class="gram">
+        <span class="gl">⚡ Grammar — Separable phrasal verbs with pronouns</span>
+        <div class="gr">With a noun: both positions OK. With a pronoun: it MUST go in the middle.</div>
+        <span class="ge">"Throw <strong>away</strong> the bag." ✓ &nbsp; "Throw the bag <strong>away</strong>." ✓ &nbsp; "Throw <strong>it away</strong>." ✓ &nbsp; "Throw away <strong>it</strong>." ✗</span>
+        <span class="ge">"Try <strong>on</strong> the dress." ✓ &nbsp; "Try it <strong>on</strong>." ✓ &nbsp; "Try on <strong>it</strong>." ✗</span>
+      </div>
+
+      <div class="task">
+        <div class="tk">🛍️ Real task — shopping</div>
+        <div class="chat">
+          <div class="bubble them">I found this amazing jacket. Should I <span class="blank"></span> it <span class="blank"></span> ?</div>
+          <div class="bubble me">Of course! And <span class="blank"></span> <span class="blank"></span> the price tag while you're in there 😅</div>
+        </div>
+        <details><summary><span class="arr">▸</span> answers</summary>
+          <div class="answer">
+            <strong>try / on · write / down</strong>
+            <div class="why">Pronouns must go between the verb and the particle.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="task">
+        <div class="tk">🗑️ Real task — tidying up</div>
+        <p class="tq">Which sentence is WRONG?</p>
+        <div class="opts">
+          <span class="opt" onclick="ck(this,'w')">"Throw them away." ✓</span>
+          <span class="opt" onclick="ck(this,'c')">"Throw away them." ✗</span>
+          <span class="opt" onclick="ck(this,'w')">"Throw the old magazines away." ✓</span>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk">👟 Real task — shopping again</div>
+        <p class="tq">"These shoes are completely ______. I've had them for 4 years." — correct form?</p>
+        <div class="opts">
+          <span class="opt" onclick="ck(this,'c')">worn out</span>
+          <span class="opt" onclick="ck(this,'w')">threw away</span>
+          <span class="opt" onclick="ck(this,'w')">tried on</span>
+        </div>
+      </div>
+
+      <div class="speak">
+        <div class="si">🎤</div>
+        <div class="sc">
+          <span class="sl">Speaking</span>
+          <ul class="qs">
+            <li>Do you write down new English words? Does it actually help you remember them?</li>
+            <li>Have you ever thrown something away and then regretted it?</li>
+            <li>Do you try on clothes before buying or shop online? What's easier?</li>
+          </ul>
+          <div class="gh">Grammar target → should · I always/never · present perfect (I've)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GROUP 6 ═══ -->
+<div class="g6">
+  <div class="group-rule"></div>
+  <div class="group" id="g6">
+    <div class="group-title">
+      <div class="gn">6</div>
+      <div class="gt">
+        <h2>❤️ Life & Relationships</h2>
+        <div class="gv">split up · take up · turn into · put up · take off</div>
+      </div>
+    </div>
+
+    <div class="phase-label pl-learn">📖 Learn — tap each card</div>
+    <div class="phase-box">
+      <div class="cards-row">
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">💔</div><div class="fv">split up</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">split up</span><div class="bd">end a romantic relationship</div><div class="be">"They split up after 5 years."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">🎸</div><div class="fv">take up</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">take up</span><div class="bd">start a new hobby or activity</div><div class="be">"She took up yoga after the break-up."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">🦋</div><div class="fv">turn into</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">turn into</span><div class="bd">change and become sth different</div><div class="be">"A small fight turned into a big problem."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">💰</div><div class="fv">put up</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">put up</span><div class="bd">increase a price</div><div class="be">"They put up the rent by 40%."</div></div>
+        </div></div>
+        <div class="fc" onclick="this.classList.toggle('on')"><div class="fc-inner">
+          <div class="fc-f"><div class="fi">👔</div><div class="fv">take off</div><div class="fh">tap</div></div>
+          <div class="fc-b"><span class="bv">take off 👔</span><div class="bd">remove clothing</div><div class="be">"Take off your shoes — it's more comfy."</div></div>
+        </div></div>
+      </div>
+      <div class="ref-strip">
+        <div class="ref-cell"><span class="ref-v">split up</span><span class="ref-d">end relationship</span></div>
+        <div class="ref-cell"><span class="ref-v">take up</span><span class="ref-d">start a hobby</span></div>
+        <div class="ref-cell"><span class="ref-v">turn into</span><span class="ref-d">change/become</span></div>
+        <div class="ref-cell"><span class="ref-v">put up</span><span class="ref-d">increase price</span></div>
+        <div class="ref-cell"><span class="ref-v">take off 👔</span><span class="ref-d">remove clothes</span></div>
+      </div>
+    </div>
+
+    <div class="phase-label pl-prac">✏️ Practise</div>
+    <div class="phase-box">
+      <div class="gram">
+        <span class="gl">⚡ Grammar — should / could for advice</span>
+        <div class="gr">should = advice · could = suggestion (one option among others)</div>
+        <span class="ge">"You <strong>should take up</strong> a new hobby — it'll help." (direct advice)</span>
+        <span class="ge">"You <strong>could try taking up</strong> running or painting." (suggesting options)</span>
+        <span class="ge">"I think you <strong>should talk</strong> to him before you <strong>split up</strong>." (recommendation)</span>
+      </div>
+
+      <div class="task">
+        <div class="tk">❤️ Real task — friend advice</div>
+        <div class="scenario">
+          A friend texts you: <strong>"I just split up with my boyfriend. I'm devastated. I don't know what to do."</strong>
+        </div>
+        <p class="tq" style="font-size:.86rem;">Write 3 pieces of advice using phrasal verbs from this group.</p>
+        <details><summary><span class="arr">▸</span> suggested answer</summary>
+          <div class="answer">
+            <strong>"You should take up something new — dancing, painting, gym. You could go out with friends and not stay home. Remember: sometimes difficult things turn into amazing new beginnings."</strong>
+            <div class="why">should + base verb · could + base verb · turn into for change</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="task">
+        <div class="tk">📰 Real task — in the news</div>
+        <p class="tq">"The government ______ the price of public transport ______ by 25% this month."</p>
+        <div class="opts">
+          <span class="opt" onclick="ck(this,'w')">turned / into</span>
+          <span class="opt" onclick="ck(this,'c')">put / up</span>
+          <span class="opt" onclick="ck(this,'w')">took / up</span>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk">🦋 Real task — life change</div>
+        <p class="tq">"What started as a small misunderstanding eventually ______ a serious argument."</p>
+        <div class="opts">
+          <span class="opt" onclick="ck(this,'w')">split up into</span>
+          <span class="opt" onclick="ck(this,'w')">took up</span>
+          <span class="opt" onclick="ck(this,'c')">turned into</span>
+        </div>
+      </div>
+
+      <div class="speak">
+        <div class="si">🎤</div>
+        <div class="sc">
+          <span class="sl">Speaking</span>
+          <ul class="qs">
+            <li>What hobby would you take up if you had more free time? Why that one?</li>
+            <li>Can you think of a difficult situation that turned into something positive?</li>
+            <li>Rents and prices keep going up. How does this affect people? What should be done?</li>
+          </ul>
+          <div class="gh">Grammar target → should/could · conditional (If I had more time, I would…) · going to</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SONG ACTIVITY
+═══════════════════════════════════════════ -->
+<div class="song-rule"></div>
+<div class="song-section" id="song">
+  <div class="song-header">
+    <div class="sn">🎵</div>
+    <div class="st">
+      <h2>Wake Me Up — Avicii</h2>
+      <div class="sv">song activity · phrasal verbs in real music · B1</div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="song-block">
+    <div class="sb-label">▶ Watch & Listen — first time, just enjoy the song</div>
+    <div class="sb-body">
+      <div class="vid-wrap">
+        <iframe src="https://www.youtube.com/embed/IcrbM1l_BoI" title="Wake Me Up - Avicii" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p style="font-size:.84rem;color:var(--dim);">🎧 <strong>First listen:</strong> Just watch and listen. What is the song about? What emotions do you feel? Tell your teacher.</p>
+    </div>
+  </div>
+
+  <!-- PHRASAL VERBS IN THE SONG -->
+  <div class="song-block">
+    <div class="sb-label">🔍 Phrasal Verbs in the Song — Find them!</div>
+    <div class="sb-body">
+      <p class="gf-intro">This song contains several phrasal verbs — some from our set, some new. Watch again and try to catch them. Then check the cards below.</p>
+
+      <div class="finder-grid">
+        <div class="finder-card">
+          <span class="fc-verb">wake up ⭐ (our set!)</span>
+          <div class="fc-def">To stop sleeping — the main verb of the song</div>
+          <div class="fc-ex">"Wake me up when it's all over / when I'm wiser and I'm older"</div>
+        </div>
+        <div class="finder-card">
+          <span class="fc-verb">set out → (theme)</span>
+          <div class="fc-def">The singer set out on a journey to find herself — the whole song is about this</div>
+          <div class="fc-ex">She didn't know where she belonged or where to go — she was setting out.</div>
+        </div>
+        <div class="finder-card">
+          <span class="fc-verb">find out</span>
+          <div class="fc-def">To discover information</div>
+          <div class="fc-ex">"I tried carrying the weight of the world, but I only have two hands… I'll find out."</div>
+        </div>
+        <div class="finder-card">
+          <span class="fc-verb">carry on</span>
+          <div class="fc-def">To continue doing something</div>
+          <div class="fc-ex">The theme of the song: she carries on despite not knowing the path.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAP FILL -->
+  <div class="song-block">
+    <div class="sb-label">✏️ Second Listen — Gap-fill with phrasal verbs</div>
+    <div class="sb-body">
+      <p class="gf-intro">Listen again and fill in the gaps. Use these verbs:</p>
+      <div class="word-bank">
+        <div class="wb-l">Word bank</div>
+        <span class="wb">wake up</span>
+        <span class="wb">find out</span>
+        <span class="wb">set out</span>
+        <span class="wb">carry on</span>
+      </div>
+
+      <div class="lyric-block">
+        <span class="gn">1</span>Feeling my way through the darkness,<br>
+        Guided by a beating heart.<br>
+        I can't tell where the journey will end,<br>
+        But I know where to start.<br><br>
+        <span class="gn">2</span>They tell me I'm too young to understand,<br>
+        They say I'm caught up in a dream.<br>
+        Life will pass me by if I don't <span class="gap"></span> .<br><br>
+        <span class="gn">3</span><strong>Wake me up</strong> when it's all over,<br>
+        When I'm wiser and I'm older,<br>
+        All this time I was finding myself<br>
+        And I didn't know I was lost.<br><br>
+        <span class="gn">4</span>I tried to <span class="gap"></span> — discover what it means<br>
+        to feel alive, to really live.<br>
+        She had to <span class="gap"></span> alone<br>
+        to find the answer on her own.<br>
+      </div>
+
+      <details><summary><span class="arr">▸</span> Check answers</summary>
+        <div class="answer song-block">
+          <strong>Gap 2: wake up &nbsp;·&nbsp; Gap 4a: find out &nbsp;·&nbsp; Gap 4b: set out</strong>
+          <div class="why">Note: some gaps use paraphrased context — the exact lyrics may vary. The activity focuses on recognising the meaning and using the verbs naturally.</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- DISCUSSION -->
+  <div class="song-block">
+    <div class="sb-label">🎤 Discussion — Connect the song to your life</div>
+    <div class="sb-body">
+      <p style="font-size:.86rem;color:var(--dim);margin-bottom:16px;">The song is about someone who feels lost but is on a journey of self-discovery. Use the phrasal verbs from the whole lesson to discuss these questions.</p>
+      <div class="disc-grid">
+        <div class="disc-q"><div class="dq-n">Q1</div>Have you ever felt "lost" like the singer describes? What did you do? Did you take up something new, set out on a new path, or make a big change?</div>
+        <div class="disc-q"><div class="dq-n">Q2</div>The singer says "wake me up when it's all over." Are there moments in your life when you wanted to skip to the end? When?</div>
+        <div class="disc-q"><div class="dq-n">Q3</div>What does "wiser and older" mean to you? What things have you found out about yourself as you've grown up?</div>
+        <div class="disc-q"><div class="dq-n">Q4</div>Think of a time something difficult in your life turned into something positive. Tell the story using past simple.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /song-section -->
+
+<footer>
+  <span>B1 · Phrasal Verbs Set 3 · Part 02 · with Wake Me Up by Avicii</span>
+  <a href="pv3-part01.html">← Back to Part 01</a>
+</footer>
+
+<script>
+function ck(el,r){
+  const p=el.parentNode;
+  if([...p.querySelectorAll('.opt')].some(o=>o.classList.contains('done')))return;
+  p.querySelectorAll('.opt').forEach(o=>o.classList.add('done'));
+  el.classList.add(r==='c'?'c':'w');
+  if(r==='w')p.querySelectorAll('.opt').forEach(o=>{if(!o.classList.contains('w'))o.classList.add('c');});
+}
+</script>
+</body>
+</html>
